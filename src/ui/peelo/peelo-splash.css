@@ -139,7 +139,7 @@
 }
 
 .peelo-splash__tap-hint {
-  margin: 0 0 16px;
+  margin: 0;
   font-size: clamp(14px, 3.8vw, 16px);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.92);
@@ -153,80 +153,6 @@
   background: rgba(15, 35, 75, 0.9);
   border: 1px solid rgba(147, 197, 253, 0.45);
   font-weight: 600;
-}
-
-/* Quick nav */
-.peelo-splash__quick-nav {
-  display: flex;
-  gap: 12px;
-  width: 100%;
-  max-width: 320px;
-  justify-content: center;
-}
-
-.peelo-splash__quick-btn {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 10px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(20, 10, 40, 0.55);
-  backdrop-filter: blur(8px);
-  color: rgba(255, 255, 255, 0.85);
-  font-size: clamp(10px, 2.8vw, 11px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.peelo-splash__quick-btn svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-/* Watch overlay */
-.peelo-splash__watch-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10001;
-  background: rgba(0, 0, 0, 0.96);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding:
-    max(16px, env(safe-area-inset-top))
-    max(16px, env(safe-area-inset-right))
-    max(16px, env(safe-area-inset-bottom))
-    max(16px, env(safe-area-inset-left));
-  gap: 16px;
-}
-
-.peelo-splash__watch-video {
-  width: 100%;
-  max-width: min(100%, 480px);
-  max-height: min(70dvh, calc(100dvh - 120px));
-  border-radius: 12px;
-  background: #000;
-  object-fit: contain;
-}
-
-.peelo-splash__watch-close {
-  min-height: 44px;
-  padding: 12px 32px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 215, 140, 0.5);
-  background: transparent;
-  color: #ffe9a8;
-  font-weight: 700;
-  font-size: 14px;
-  cursor: pointer;
 }
 
 @media (max-height: 640px) {

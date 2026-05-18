@@ -87,12 +87,6 @@ function App() {
     initializeCamera()
   }, [initializeCamera])
 
-  const handleWorkFromSplash = useCallback(() => {
-    setArStep(AR_FLOW.FORM)
-    setShowSplash(false)
-    initializeCamera()
-  }, [initializeCamera])
-
   const handleBackToSplash = useCallback(() => {
     if (cameraStream) {
       cameraStream.getTracks().forEach((track) => track.stop())
@@ -177,7 +171,7 @@ function App() {
   }, [])
 
   if (showSplash) {
-    return <PeeloSplash onStart={handleStartFromSplash} onWorkWithRakhi={handleWorkFromSplash} />
+    return <PeeloSplash onStart={handleStartFromSplash} />
   }
 
   // Camera initializing after splash

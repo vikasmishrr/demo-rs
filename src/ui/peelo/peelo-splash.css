@@ -1,0 +1,254 @@
+/* ─── Splash: full poster + Fascino tap-to-start ─── */
+
+.peelo-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
+  background: #0a0612;
+}
+
+.peelo-splash__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.peelo-splash__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0) 45%,
+    rgba(0, 0, 0, 0.55) 72%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+}
+
+.peelo-splash__bottom {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding:
+    0
+    max(16px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  text-align: center;
+}
+
+.peelo-splash__powered {
+  margin: 0 0 14px;
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Fascino logo start button */
+.peelo-splash__logo-wrap {
+  position: relative;
+  width: min(140px, 36vw);
+  height: min(140px, 36vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.peelo-splash__logo-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(167, 139, 250, 0.5);
+  pointer-events: none;
+}
+
+.peelo-splash__logo-ring--1 {
+  inset: 0;
+  animation: peelo-logo-pulse 2.6s ease-in-out infinite;
+}
+
+.peelo-splash__logo-ring--2 {
+  inset: -10%;
+  opacity: 0.6;
+  border-color: rgba(232, 184, 74, 0.45);
+  animation: peelo-logo-pulse 2.6s ease-in-out infinite 0.4s;
+}
+
+.peelo-splash__logo-ring--3 {
+  inset: -20%;
+  opacity: 0.3;
+  animation: peelo-logo-pulse 2.6s ease-in-out infinite 0.8s;
+}
+
+@keyframes peelo-logo-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.45; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+.peelo-splash__logo-btn {
+  position: relative;
+  width: 72%;
+  height: 72%;
+  min-width: 88px;
+  min-height: 88px;
+  padding: 0;
+  border: none;
+  border-radius: 22%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(167, 139, 250, 0.35);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.peelo-splash__logo-btn:active {
+  transform: scale(0.94);
+}
+
+.peelo-splash__logo-img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+}
+
+.peelo-splash__tap-hint {
+  margin: 0 0 16px;
+  font-size: clamp(14px, 3.8vw, 16px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.peelo-splash__tap-highlight {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-left: 4px;
+  border-radius: 6px;
+  background: rgba(15, 35, 75, 0.9);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  font-weight: 600;
+}
+
+/* Quick nav */
+.peelo-splash__quick-nav {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 320px;
+  justify-content: center;
+}
+
+.peelo-splash__quick-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(20, 10, 40, 0.55);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: clamp(10px, 2.8vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.peelo-splash__quick-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Watch overlay */
+.peelo-splash__watch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: rgba(0, 0, 0, 0.96);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  gap: 16px;
+}
+
+.peelo-splash__watch-video {
+  width: 100%;
+  max-width: min(100%, 480px);
+  max-height: min(70dvh, calc(100dvh - 120px));
+  border-radius: 12px;
+  background: #000;
+  object-fit: contain;
+}
+
+.peelo-splash__watch-close {
+  min-height: 44px;
+  padding: 12px 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 140, 0.5);
+  background: transparent;
+  color: #ffe9a8;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+@media (max-height: 640px) {
+  .peelo-splash__logo-wrap {
+    width: min(120px, 32vw);
+    height: min(120px, 32vw);
+  }
+
+  .peelo-splash__logo-btn {
+    min-width: 76px;
+    min-height: 76px;
+  }
+
+  .peelo-splash__powered {
+    margin-bottom: 10px;
+  }
+}
+
+@media (min-width: 520px) {
+  .peelo-splash {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: min(430px, 100vw);
+  }
+}

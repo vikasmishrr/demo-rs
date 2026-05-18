@@ -1,0 +1,732 @@
+/* ─── Mobile-first AR flow ─── */
+
+.peelo-ar-flow {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.peelo-ar-flow > * {
+  pointer-events: auto;
+}
+
+.peelo-ar-top {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 30;
+}
+
+.peelo-ar-icon-btn {
+  width: clamp(40px, 11vw, 48px);
+  height: clamp(40px, 11vw, 48px);
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 215, 140, 0.35);
+  background: rgba(20, 10, 40, 0.65);
+  backdrop-filter: blur(8px);
+  color: #ffe9a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.peelo-ar-hint {
+  flex: 1;
+  margin: 0 clamp(8px, 2vw, 12px);
+  text-align: center;
+  font-size: clamp(9px, 2.6vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Loading */
+.peelo-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 6, 18, 0.55);
+}
+
+.peelo-loading__ring {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 215, 140, 0.2);
+  border-top-color: #e8b84a;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+  box-shadow: 0 0 40px rgba(232, 184, 74, 0.35);
+}
+
+.peelo-loading__text {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffe9a8;
+  text-align: center;
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+/* AR stage */
+.peelo-stage-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(140px, 28vh, 220px);
+  transform: translateX(-50%);
+  width: min(88vw, 380px);
+  z-index: 15;
+  pointer-events: none;
+}
+
+.peelo-stage-wrap--hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.peelo-stage-wrap--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.peelo-stage__env {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140%;
+  height: 200px;
+  background: linear-gradient(180deg, transparent 0%, rgba(30, 20, 60, 0.4) 40%, rgba(10, 30, 80, 0.5) 100%);
+  border-radius: 50% 50% 0 0;
+  pointer-events: none;
+}
+
+.peelo-stage__platform {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(167, 100, 255, 0.9) 0%, rgba(80, 40, 140, 0.4) 55%, transparent 70%);
+  box-shadow: 0 0 40px rgba(167, 100, 255, 0.7);
+}
+
+.peelo-stage__video-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  max-height: min(48dvh, 420px);
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+.peelo-stage__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+.peelo-stage__video--dim {
+  opacity: 0.35;
+}
+
+/* Controls */
+.peelo-ar-controls {
+  position: absolute;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 30;
+  max-width: 100%;
+}
+
+.peelo-ar-controls__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.peelo-ar-controls__pill {
+  padding: 10px clamp(10px, 3vw, 14px);
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 140, 0.35);
+  background: rgba(20, 10, 40, 0.7);
+  color: #ffe9a8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.peelo-ar-controls__play {
+  width: clamp(52px, 14vw, 60px);
+  height: clamp(52px, 14vw, 60px);
+  min-width: 48px;
+  min-height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 215, 140, 0.5);
+  background: rgba(20, 10, 40, 0.85);
+  color: #ffe9a8;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.peelo-ar-progress {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(20, 10, 40, 0.75);
+  backdrop-filter: blur(10px);
+}
+
+.peelo-ar-progress__track {
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.peelo-ar-progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed, #e8b84a);
+  border-radius: 2px;
+  transition: width 0.15s linear;
+}
+
+.peelo-ar-progress__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.peelo-ar-progress__btns {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.peelo-ar-progress__btns button {
+  background: none;
+  border: none;
+  color: #ffe9a8;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* Side menu */
+.peelo-ar-side {
+  position: absolute;
+  right: max(4px, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-45%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.5vh, 10px);
+  z-index: 25;
+  max-height: min(55dvh, 360px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.peelo-ar-side::-webkit-scrollbar {
+  display: none;
+}
+
+.peelo-ar-side__btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: clamp(44px, 12vw, 52px);
+  min-height: 44px;
+  padding: 6px 4px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(20, 10, 40, 0.72);
+  border: 1px solid rgba(255, 215, 140, 0.25);
+  color: #ffe9a8;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.peelo-ar-side__btn--active {
+  background: rgba(124, 58, 237, 0.55);
+  border-color: rgba(232, 184, 74, 0.6);
+}
+
+.peelo-ar-side__icon {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.peelo-ar-side__label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.peelo-ar-track-title {
+  position: absolute;
+  top: max(56px, calc(env(safe-area-inset-top) + 48px));
+  left: max(16px, env(safe-area-inset-left));
+  right: clamp(56px, 16vw, 72px);
+  font-size: clamp(10px, 2.8vw, 12px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+  z-index: 25;
+  line-height: 1.35;
+}
+
+/* Form prompt */
+.peelo-form-prompt {
+  position: absolute;
+  bottom: max(100px, calc(env(safe-area-inset-bottom) + 80px));
+  left: 16px;
+  right: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.85), rgba(60, 20, 100, 0.9));
+  border: 1px solid rgba(255, 215, 140, 0.35);
+  text-align: center;
+  z-index: 35;
+  animation: peelo-slide-up 0.5s ease;
+}
+
+@keyframes peelo-slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.peelo-form-prompt h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.peelo-form-prompt__btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e8b84a, #7c3aed);
+  color: #1a0a28;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.peelo-form-prompt__dismiss {
+  margin-top: 10px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Form sheet */
+.peelo-form-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, #1a1038 0%, #0d0618 100%);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: max(16px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+  max-width: 100vw;
+}
+
+@media (min-width: 520px) {
+  .peelo-form-sheet,
+  .peelo-success {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: min(430px, 100vw);
+  }
+}
+
+.peelo-form-sheet__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.peelo-form-sheet__title {
+  font-size: 22px;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffe9a8, #c9922e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.2;
+}
+
+.peelo-form-sheet__rakhi {
+  width: 72px;
+  height: 84px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: center top;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  border: 2px solid rgba(255, 215, 140, 0.5);
+  flex-shrink: 0;
+}
+
+.peelo-form-field {
+  margin-bottom: 14px;
+}
+
+.peelo-form-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 215, 140, 0.85);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.peelo-form-field input,
+.peelo-form-field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 215, 140, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 16px; /* prevents iOS zoom on focus */
+  font-family: inherit;
+}
+
+.peelo-form-field textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.peelo-form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.peelo-form-submit {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #e8b84a);
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.peelo-form-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Success */
+.peelo-success {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(180deg, #1a1038 0%, #0d0618 100%);
+  text-align: center;
+}
+
+.peelo-success__check {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 3px solid #e8b84a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: #e8b84a;
+  margin-bottom: 24px;
+  box-shadow: 0 0 40px rgba(232, 184, 74, 0.35);
+}
+
+.peelo-success h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 900;
+  color: #ffe9a8;
+  text-transform: uppercase;
+}
+
+.peelo-success p {
+  margin: 0 0 28px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 300px;
+}
+
+.peelo-success__btn {
+  padding: 14px 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 140, 0.5);
+  background: transparent;
+  color: #ffe9a8;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Continue card */
+.peelo-continue-card {
+  position: absolute;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(20, 10, 40, 0.88);
+  border: 1px solid rgba(255, 215, 140, 0.3);
+  z-index: 30;
+}
+
+.peelo-continue-card__thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.peelo-continue-card__text {
+  flex: 1;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.35;
+}
+
+.peelo-continue-card__btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(90deg, #7c3aed, #e8b84a);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Responsive: short screens ─── */
+@media (max-height: 640px) {
+  .peelo-stage-wrap {
+    bottom: clamp(120px, 24vh, 160px);
+  }
+
+  .peelo-stage__video-box {
+    max-height: min(40dvh, 320px);
+  }
+
+  .peelo-ar-side__label {
+    font-size: 7px;
+  }
+
+  .peelo-form-prompt {
+    bottom: max(88px, calc(env(safe-area-inset-bottom) + 72px));
+    padding: 16px;
+  }
+
+  .peelo-form-prompt h3 {
+    font-size: 16px;
+  }
+}
+
+@media (max-height: 520px) {
+  .peelo-ar-side__btn {
+    width: 40px;
+    min-height: 40px;
+    padding: 4px 2px;
+  }
+
+  .peelo-ar-side__label {
+    display: none;
+  }
+
+  .peelo-ar-track-title {
+    display: none;
+  }
+
+  .peelo-stage-wrap {
+    bottom: clamp(100px, 20vh, 130px);
+  }
+}
+
+/* ─── Landscape phone ─── */
+@media (orientation: landscape) and (max-height: 500px) {
+  .peelo-stage-wrap {
+    bottom: 50%;
+    transform: translate(-50%, 42%);
+    width: min(38vw, 220px);
+  }
+
+  .peelo-stage__video-box {
+    max-height: min(65dvh, 280px);
+    aspect-ratio: 9 / 16;
+  }
+
+  .peelo-ar-side {
+    flex-direction: row;
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 88px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-height: none;
+    width: min(96vw, 400px);
+    justify-content: center;
+  }
+
+  .peelo-ar-controls {
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
+
+  .peelo-ar-progress {
+    margin-top: 6px;
+    padding: 8px 10px;
+  }
+}
+
+/* ─── Narrow phones ─── */
+@media (max-width: 360px) {
+  .peelo-ar-controls__pill {
+    font-size: 9px;
+    padding: 8px 10px;
+  }
+
+  .peelo-continue-card__text {
+    font-size: 11px;
+  }
+}
+
+/* ─── Tablet/desktop: phone frame ─── */
+@media (min-width: 520px) {
+  .peelo-ar-flow {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: min(430px, 100vw);
+  }
+}
+
+/* App loading screen */
+.peelo-app-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+  background: linear-gradient(180deg, #1a1038 0%, #0d0618 100%);
+  min-height: 100dvh;
+}
+
+.peelo-app-loading__spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 215, 140, 0.2);
+  border-top-color: #e8b84a;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.peelo-app-loading__title {
+  color: #ffe9a8;
+  font-size: clamp(15px, 4vw, 18px);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.peelo-app-loading__sub {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: clamp(13px, 3.5vw, 14px);
+  text-align: center;
+  max-width: 280px;
+  line-height: 1.45;
+}
